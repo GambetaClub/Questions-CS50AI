@@ -1,7 +1,28 @@
-# Questions-CS50AI
-### AI that answers questions.
-## Background
+<div align="center">
 
-This question answering system perform two tasks: document retrieval and passage retrieval. The system has access to a corpus of text documents. When presented with a query (a question in English asked by the user), document retrieval will first identify which document(s) are most relevant to the query. Once the top documents are found, the top document(s) will be subdivided into passages (in this case, sentences) so that the most relevant passage to the question can be determined.
+# Questions
 
-How do we find the most relevant documents and passages? To find the most relevant documents, I used tf-idf to rank documents based both on term frequency for words in the query as well as inverse document frequency for words in the query. Once I've found the most relevant documents, there many possible metrics for scoring passages, but I used a combination of inverse document frequency and a query term density measure.
+**An AI that answers questions from a set of text documents.**
+
+</div>
+
+Coursework: the *Questions* project of Harvard's [CS50 AI](https://cs50.harvard.edu/ai/).
+
+## How it works
+
+1. **Document retrieval:** ranks the documents by tf-idf for the words in your question.
+2. **Passage retrieval:** splits the top documents into sentences.
+3. **Answer:** returns the sentence with the highest total inverse document frequency, breaking ties by query term density.
+
+## How to run
+
+```sh
+pip install -r requirements.txt
+python -c "import nltk; [nltk.download(p) for p in ('punkt', 'punkt_tab', 'stopwords')]"
+python questions.py corpus
+```
+
+## Credits
+
+- Course starter code: the program skeleton, `main` and the documents in `corpus/`.
+- Mine: `load_files`, `tokenize`, `compute_idfs`, `top_files`, `top_sentences` and `count_words`.
